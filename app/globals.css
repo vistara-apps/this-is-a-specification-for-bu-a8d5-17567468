@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 220 89% 71%;
+    --accent: 190 80% 55%;
+    --bg: 230 10% 95%;
+    --surface: 0 0% 100%;
+    --text-primary: 220 15% 25%;
+    --text-secondary: 220 10% 45%;
+  }
+  
+  body {
+    @apply bg-bg text-text-primary;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-colors text-base font-semibold;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface/90 text-text-primary px-4 py-2 rounded-md border border-primary/20 transition-colors text-base font-normal;
+  }
+  
+  .btn-outline {
+    @apply bg-transparent hover:bg-primary/10 text-primary px-4 py-2 rounded-md border border-primary transition-colors text-base font-normal;
+  }
+  
+  .card {
+    @apply bg-surface border border-primary/10 rounded-lg p-4 shadow-card;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-primary/20 rounded-md px-3 py-2 text-text-primary placeholder:text-text-secondary focus:border-primary focus:outline-none;
+  }
+  
+  .display {
+    @apply text-3xl font-bold;
+  }
+  
+  .headline {
+    @apply text-xl font-semibold;
+  }
+  
+  .body {
+    @apply text-base font-normal leading-relaxed;
+  }
+  
+  .caption {
+    @apply text-sm font-light;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
